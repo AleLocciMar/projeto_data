@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  workspace:
+    build: .
+    # O segredo da integração:
+    # Mapeia sua pasta atual do Linux para a pasta /app dentro do Docker
+    volumes:
+      - .:/app
+    # Mapeia a porta do Jupyter para você acessar no navegador do Linux
+    ports:
+      - "8888:8888"
+    # Mantém o container aberto e interativo
+    stdin_open: true
+    tty: true
